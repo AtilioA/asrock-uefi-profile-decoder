@@ -1,0 +1,53 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+
+# Packaging and builds
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Coverage and test reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.lcov
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Editors and OS junk
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Firmware images (vendor BIOS/UEFI files)
+*.rom
+*.bin
+*.cap
+*.CAP
+*.fd
+*.zip
+
+# Local data: BIOS images, profiles, extracted dumps
+bios/
+samples/
+dumps/

@@ -1,0 +1,24 @@
+[project]
+name = "asrock-uefi-profile-decoder"
+version = "0.1.0"
+description = "Show the settings saved in an ASRock UEFI setup profile file"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "uefi-firmware>=1.17",
+]
+
+[project.scripts]
+asrock-profile = "asrock_profile.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/asrock_profile"]
+
+[dependency-groups]
+dev = ["pytest>=8"]

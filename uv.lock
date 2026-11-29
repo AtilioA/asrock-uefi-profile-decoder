@@ -1,0 +1,127 @@
+version = 1
+revision = 2
+requires-python = ">=3.12"
+
+[[package]]
+name = "asrock-uefi-profile-decoder"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "uefi-firmware" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "uefi-firmware", specifier = ">=1.17" }]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=8" }]
+
+[[package]]
+name = "colorama"
+version = "0.4.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "iniconfig"
+version = "2.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
+]
+
+[[package]]
+name = "packaging"
+version = "26.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz", hash = "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a", size = 355877, upload-time = "2026-11-23T21:44:11.152Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl", hash = "sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2", size = 140049, upload-time = "2026-11-23T21:44:09.531Z" },
+]
+
+[[package]]
+name = "pluggy"
+version = "1.7.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8", size = 123304, upload-time = "2026-10-15T09:50:58.343Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec", size = 27082, upload-time = "2026-10-15T09:50:56.808Z" },
+]
+
+[[package]]
+name = "pygments"
+version = "2.21.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c", size = 5005329, upload-time = "2026-08-17T08:02:48.824Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
+]
+
+[[package]]
+name = "pytest"
+version = "9.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "iniconfig" },
+    { name = "packaging" },
+    { name = "pluggy" },
+    { name = "pygments" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
+name = "uefi-firmware"
+version = "1.17"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4d/76/000131226f9a4a9a3751dd93d58b46b6a89c29f4c43442c95fd3cab7a5e0/uefi_firmware-1.17.tar.gz", hash = "sha256:c548e291aeec7332db89f90994c445975947b89374a83393faafd5b0c9152776", size = 250203, upload-time = "2026-11-15T03:31:46.115Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/c0/a7f18459884aa49bb5286811a4540ca76f1a9ebda7d37ea888197d743375/uefi_firmware-1.17-cp310-abi3-macosx_10_9_universal2.whl", hash = "sha256:0691f8ed1455b6922ea0e8443a86d65d8be7a4a061e6f941abc266e79b57cc0a", size = 293750, upload-time = "2026-11-15T03:30:51.755Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/8f/07b8eb0be7fd193c6cb9775b713763a87a21372bbb60f76d2ef039091edf/uefi_firmware-1.17-cp310-abi3-macosx_10_9_x86_64.whl", hash = "sha256:75eae26c5c97ab8a569cd342434770199d19d087f1255c57e130f51ea08c38ef", size = 237464, upload-time = "2026-11-15T03:30:53.556Z" },
+    { url = "https://files.pythonhosted.org/packages/43/4e/c45cc8ac345207dc5f79de217250d64b28692b29a4da2ada3ed9167d8e7e/uefi_firmware-1.17-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:e23150da968365e2c72c1607d7ba2626bf36d2c47cfd6f0838413575113b5b49", size = 232126, upload-time = "2026-11-15T03:30:55.183Z" },
+    { url = "https://files.pythonhosted.org/packages/15/2a/c74b6ecdc421d358c14a46fb296e5ddc612ff3ca5d8d7acad4067cee7d1b/uefi_firmware-1.17-cp310-abi3-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:504b6ea93330091de5a8076a9edb5523c1ba239fdba61d74b84afeb844eb2140", size = 381245, upload-time = "2026-11-15T03:30:56.596Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/e1/609557f0a7f2a1e71dd96e89db7dbaf1efde4fce885a7ba7a659fcd2efe5/uefi_firmware-1.17-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:58b158b3cf67b377500e4f7b254380934c128c8dc5048d68288220e018e3a2a5", size = 376924, upload-time = "2026-11-15T03:30:58.195Z" },
+    { url = "https://files.pythonhosted.org/packages/39/2c/c5afbb48f7f6881741c0a1e0587bdcd6f7413a56acaec02af81fd5a97d5a/uefi_firmware-1.17-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1ea1e73b84abdd521ce0b6076e7c30684225fb3dc5e0ebf3fd8a655a1f32b4fc", size = 376554, upload-time = "2026-11-15T03:30:59.625Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/b6/2bd8cd5b51b098be85397925a020cc6756ec75090473a7225297aeb27ef9/uefi_firmware-1.17-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:3b7a322f6269b28ff5f2e0ad0d8cd876e0e1b26d26bff05a65cf6dfcd5f56997", size = 373047, upload-time = "2026-11-15T03:31:01.058Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/52/3656992baddbd82572146dc595fe79efc259538cf9efeda341cdb06d6fb2/uefi_firmware-1.17-cp310-abi3-musllinux_1_2_i686.whl", hash = "sha256:e2fc2e54e234c404bfd4eeae4e0bc76cf05d0b50ae132b7d47e8f6f964ada208", size = 383891, upload-time = "2026-11-15T03:31:02.465Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/98/145dab8ba5bda61cbc4b62ef029755014693a4db02f71004383422ae5d33/uefi_firmware-1.17-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:29b60f91131bec84763e8e87e9a8e509765f68b695dd7770fbadce8b5dee2f9c", size = 375628, upload-time = "2026-11-15T03:31:04.074Z" },
+    { url = "https://files.pythonhosted.org/packages/10/8c/189383bdd7b3ec77bbba6556bbec48630c26ae7b08c757c2fff07a1bf43b/uefi_firmware-1.17-cp310-abi3-win32.whl", hash = "sha256:2cd1e2957a653fd8f430d449dc862a90696ccbbcb6b35377020bf20d90843a94", size = 211379, upload-time = "2026-11-15T03:31:05.732Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/72/f872037eeba6d9757d902b646cb99e39c185d1e5571519f55898b95b9630/uefi_firmware-1.17-cp310-abi3-win_amd64.whl", hash = "sha256:681edc138c2a88c2f1878a701a7bddc752fd3fd122db645c0d5565b68d4b727a", size = 215927, upload-time = "2026-11-15T03:31:07.196Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/89/b4f20d25d28876a9c668f061b6be67cfd541990ed25e0dc69c006a9ba9cc/uefi_firmware-1.17-cp310-abi3-win_arm64.whl", hash = "sha256:4ae17160bd0b0510073837ee23d812e4c920a5b415efed4ecf6572441c4934f1", size = 216426, upload-time = "2026-11-15T03:31:08.854Z" },
+    { url = "https://files.pythonhosted.org/packages/70/c3/6925bcfbf32ec04a24b1819bb3869abdd8f55dc3bab7be199bf757ca137e/uefi_firmware-1.17-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:0d2c4e01b6ddcd83d112baa1c7023c36cf347627f0be87df0769f5b1cb9310c3", size = 293126, upload-time = "2026-11-15T03:31:10.286Z" },
+    { url = "https://files.pythonhosted.org/packages/37/82/5f2c5aa3ef2a5812ab7cf4064bc08de6f0ccc70c93084c37c7865f37927c/uefi_firmware-1.17-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:5f9ad08747a15f050ca5632ffcaace564d545177e2ef028d3d7cbd724c822b45", size = 236915, upload-time = "2026-11-15T03:31:11.826Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/b8/c09e3b972544e823751e8071dc78831ceae9e182cfa27fdb9282687c8b85/uefi_firmware-1.17-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:d93138ff430eb23648c9aafb920626d7fdd42cd38c2748e40ef6baf7356fc252", size = 232144, upload-time = "2026-11-15T03:31:13.145Z" },
+    { url = "https://files.pythonhosted.org/packages/b3/80/f19abc4cc1ef44deb7ecee1c9c0d5efce142cbf964a0069fb206f872232c/uefi_firmware-1.17-cp314-cp314t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:3f40d13b203347db15417790f9f72930fddf3ebf928cf3e1f123d71f3dd0e7c4", size = 384166, upload-time = "2026-11-15T03:31:14.476Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/b6/21034323ccfe8357e768d8ab41cfe1a47c5fcfddef214fc063164b079702/uefi_firmware-1.17-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2fb1c5e38d2ce1006db8447099f436397c72ce5265c35110620818050d720f5f", size = 379931, upload-time = "2026-11-15T03:31:15.951Z" },
+    { url = "https://files.pythonhosted.org/packages/58/df/c07b615b6b4a66de24f486c96118aec73282cb21e28f08ff7ecd85f95645/uefi_firmware-1.17-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9fc78666974a415a2afb94b0141172b745b05a9a315cd2482f3542de972e272c", size = 379621, upload-time = "2026-11-15T03:31:17.38Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/1f/3d54f779906690e935d23ede509710b3970e71b30befd569c36da4b928ca/uefi_firmware-1.17-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:9f5e22674356d830829a49aae116abd0e12f535f8462562097255df7bc600ea3", size = 375989, upload-time = "2026-11-15T03:31:18.854Z" },
+    { url = "https://files.pythonhosted.org/packages/60/94/be93180e7aa01033a030b7772a58cf439b7fa8f444f68aaa787ffc5e40d6/uefi_firmware-1.17-cp314-cp314t-musllinux_1_2_i686.whl", hash = "sha256:7db567b871c1abcfc7baa744a867735bd097718efc2673e6a9d1e3f7d76133c7", size = 386628, upload-time = "2026-11-15T03:31:20.316Z" },
+    { url = "https://files.pythonhosted.org/packages/72/4a/3310ae026c7cac67b1ccc38bbee3ccbae0eeb3d64e64b003648e829aa787/uefi_firmware-1.17-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:a4ba1a209aa5dd2c97a13e16218734860d68f5f130350ba071055940a1335048", size = 378507, upload-time = "2026-11-15T03:31:21.754Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/62/539f8e0c9210ff18e44549486d6051db63dd5c72b33fe651aa98a15e161d/uefi_firmware-1.17-cp314-cp314t-win32.whl", hash = "sha256:68ae374e4eb8fb5b06501d99558c50ac741b9f85243fcd0f96e961fb005a1e20", size = 212867, upload-time = "2026-11-15T03:31:23.391Z" },
+    { url = "https://files.pythonhosted.org/packages/44/1d/6e7253ac2267207f30783bc26b3ff86794b4cf80a90d766cd7917b786ac4/uefi_firmware-1.17-cp314-cp314t-win_amd64.whl", hash = "sha256:7a0fef444c63c25b9bfa4479fd90079cd1828dd2550a02159c411ebe9793812d", size = 217511, upload-time = "2026-11-15T03:31:24.73Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/76/118e5e2cbd367703ad7da3fbba497c718e0d9dd567319ae9c98493004c7d/uefi_firmware-1.17-cp314-cp314t-win_arm64.whl", hash = "sha256:c6c0e8972aa65739bd3cdc37fb1e7df215d4c043744d8187e74ad10aa89128a4", size = 218674, upload-time = "2026-11-15T03:31:26.155Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/84/7b1df52cc87d8c29f7e01520dfcd2d6e118c66d5ef58e9452ace11b860c6/uefi_firmware-1.17-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:c4ab8f3e3813daad347779f73c785e072a3b6b8d769ef0f08268568328ac7bb5", size = 293144, upload-time = "2026-11-15T03:31:27.54Z" },
+    { url = "https://files.pythonhosted.org/packages/34/cb/0b53960ce03d925fb0f8ff66843b1d072092d8d840eeaa87ed45f6690864/uefi_firmware-1.17-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:a7b6d1d349a0a99d3db20f4ff312182020b06033a4b9f631cfaf44fba7d7e24a", size = 236918, upload-time = "2026-11-15T03:31:29.276Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/74/79e4984fd3714cfb1faf092d7cfebce0e43da927724fc81f394e65b84dbc/uefi_firmware-1.17-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:ab66134fdcb779b8a03c2dd65efae887d819091e2ca495478083c73b9acaf98c", size = 232149, upload-time = "2026-11-15T03:31:30.762Z" },
+    { url = "https://files.pythonhosted.org/packages/61/9a/71b610ac59d84de8a329feb79ebb7036bf36b9c46cfd7143b671e70e983c/uefi_firmware-1.17-cp315-cp315t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:b005aea1d9f3bcf041d7dc0e4b922eed701402a9fd04f7909b933f8e9cd5376c", size = 386198, upload-time = "2026-11-15T03:31:32.504Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/ce/1b492c0cf9eaa9c291721a6dd55219d5b6d5290f422f38c1708040e2040e/uefi_firmware-1.17-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bb3f481e42d0f717d9fb28967091c5c41f829e94abcd86aca187ba245782956f", size = 380467, upload-time = "2026-11-15T03:31:34.562Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/02/5e4df0a9325872644395fee2b8d71a4f244d5c83194cea587093876845be/uefi_firmware-1.17-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c68177799f2ac317345aa99524533299e9fbef6fb35e6874b7c6c006043f7ff8", size = 381741, upload-time = "2026-11-15T03:31:36.265Z" },
+    { url = "https://files.pythonhosted.org/packages/15/16/854af278b0c6cf3152f487b555653e53d44a6a89452ef130afc4effa0f2c/uefi_firmware-1.17-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:be8d1fbb131c3d991c507c9eab732b38298cf7ad708fb3a2dede9370e1de2b3c", size = 376721, upload-time = "2026-11-15T03:31:37.649Z" },
+    { url = "https://files.pythonhosted.org/packages/db/8e/7e67f6618f340e7f1c0591c7006df585f7d2a7fb23a14805c5574f0b7cc7/uefi_firmware-1.17-cp315-cp315t-musllinux_1_2_i686.whl", hash = "sha256:5eb9db683031c60259d3d92fdece6120ba3bb14e7da75b98f92ee31a691dc767", size = 388580, upload-time = "2026-11-15T03:31:39.009Z" },
+    { url = "https://files.pythonhosted.org/packages/68/d0/e99d45af2b425d5bbd9b1d7e31124fd577f8a971e4a0734eb59632662064/uefi_firmware-1.17-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:dab86498453ca10fbaa546bae5c220fd55f89ec7fcc39fb5d21c763ef085ed6b", size = 380303, upload-time = "2026-11-15T03:31:40.6Z" },
+    { url = "https://files.pythonhosted.org/packages/51/47/e1ffb5904ac1a3497c059b1133ba6252501f2df253ef0a4633fd9b62e4db/uefi_firmware-1.17-cp315-cp315t-win32.whl", hash = "sha256:f8294e3139e125c1c83f6db5728e9209b5852ac51a7ebd2fbbcc6310baedad35", size = 212856, upload-time = "2026-11-15T03:31:42.008Z" },
+    { url = "https://files.pythonhosted.org/packages/76/ef/588ac4199d5a051d27464e0b69856a32a2eac24ab4d42f64563b8fbc3704/uefi_firmware-1.17-cp315-cp315t-win_amd64.whl", hash = "sha256:b0a4ffdeb53d69c10ee90d0c327a19e1e178359e3ec913a2a936dc820c9bcba4", size = 217505, upload-time = "2026-11-15T03:31:43.298Z" },
+    { url = "https://files.pythonhosted.org/packages/25/17/37baf0f9932fe574f3353ab32da0e97ff304dd64fefc27f566ad70c7f45d/uefi_firmware-1.17-cp315-cp315t-win_arm64.whl", hash = "sha256:d167706fbcc55addc14fdfaa21ed1194f6a90e36f6449714b0a25b781c9167a8", size = 218665, upload-time = "2026-11-15T03:31:44.702Z" },
+]
