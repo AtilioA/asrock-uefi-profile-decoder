@@ -18,30 +18,35 @@ def q(store: VarStore, offset: int, default: int | None = None, prompt: str = "O
     return Question("one_of", prompt, "", "Main", store, offset, 1, {0: "Disabled", 1: "Enabled"}, default=default)
 
 
-def test_read_profile_walks_entries_including_empty_ones():
+def test_read_profile_walks_entries_including_empty_ones() -> None:
     p = read_profile(make_profile(b"\x01\x02", b"", b"\x03"))
     assert (p.board, p.version) == ("A2175", "10.20")
-    assert p.entries == [b"\x01\x02", b"", b"\x03"]
+    assert p.entries == (b"\x01\x02", b"", b"\x03")
 
 
-@pytest.mark.parametrize("data", [b"short", make_profile(b"\x01")[:DATA_START + 3]])
-def test_read_profile_rejects_bad_files(data):
-    with pytest.raises(ValueError):
+@pytest.mark.parametrize(
+    ("data", "error"),
+    [(b"short", "too small"), (make_profile(b"\x01")[: DATA_START + 3], "past the end")],
+)
+def test_read_profile_rejects_bad_files(data: bytes, error: str) -> None:
+    with pytest.raises(ValueError, match=error):
         read_profile(data)
 
 
-def test_decode_matches_entries_by_size_and_flags_changes():
+def test_decode_matches_entries_by_size_and_flags_changes() -> None:
     setup = VarStore(1, "", "Setup", 2)
     other = VarStore(2, "", "Other", 9)
     prof = read_profile(make_profile(b"\x01\x00", b"\x05\x05\x05"))
     settings, warnings = decode([q(setup, 0, default=0, prompt="CSM"), q(setup, 1, default=0), q(other, 0)], prof)
 
     assert [(s.prompt, s.value_text, s.default_text, s.changed) for s in settings] == [
-        ("CSM", "Enabled", "Disabled", True), ("Opt", "Disabled", "Disabled", False)]
+        ("CSM", "Enabled", "Disabled", True),
+        ("Opt", "Disabled", "Disabled", False),
+    ]
     assert warnings == ["no BIOS variable matches the 3-byte entry"]
 
 
-def test_decode_skips_ambiguous_sizes_and_duplicates():
+def test_decode_skips_ambiguous_sizes_and_duplicates() -> None:
     a, b = VarStore(1, "", "A", 1), VarStore(2, "", "B", 1)
     c = VarStore(3, "", "C", 2)
     prof = read_profile(make_profile(b"\x01", b"\x00\x01"))

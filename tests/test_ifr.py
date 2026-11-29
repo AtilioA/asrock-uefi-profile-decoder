@@ -15,7 +15,7 @@ def string_pkg(blocks: bytes) -> bytes:
     return (len(body) + 4).to_bytes(3, "little") + b"\x04" + body
 
 
-def op(code: int, body: bytes = b"", scope: bool = False) -> bytes:
+def op(code: int, body: bytes = b"", *, scope: bool = False) -> bytes:
     return bytes([code, (len(body) + 2) | (0x80 if scope else 0)]) + body
 
 
@@ -28,20 +28,28 @@ def question(prompt: int, vid: int, offset: int) -> bytes:
     return struct.pack("<HHHHHB", prompt, 0, 1, vid, offset, 0)
 
 
-def test_strings_strip_markup_formats_and_honor_skips():
-    pkg = string_pkg(b"\x14" + ucs2("\x1b[1mCSM\x1b[0m") + b"\x10\x02" + b"\x14" + ucs2("DRAM FrequencyDDR4-%d")
-                     + b"\x14" + ucs2("DRAM Voltage%d.%03dV") + b"\x00")
+def test_strings_strip_markup_formats_and_honor_skips() -> None:
+    pkg = string_pkg(
+        b"\x14"
+        + ucs2("\x1b[1mCSM\x1b[0m")
+        + b"\x10\x02"
+        + b"\x14"
+        + ucs2("DRAM FrequencyDDR4-%d")
+        + b"\x14"
+        + ucs2("DRAM Voltage%d.%03dV")
+        + b"\x00"
+    )
     lang, strings = parse_strings(pkg)
     assert lang == "en-US"
     assert strings == {1: "CSM", 4: "DRAM Frequency", 5: "DRAM Voltage"}
 
 
-def test_strings_stop_on_malformed_ext_block():
+def test_strings_stop_on_malformed_ext_block() -> None:
     _, strings = parse_strings(string_pkg(b"\x14" + ucs2("A") + b"\x20\x00\x01"))
     assert strings == {1: "A"}
 
 
-def test_forms_read_varstore_questions_and_defaults():
+def test_forms_read_varstore_questions_and_defaults() -> None:
     ops = (
         op(0x24, bytes(16) + struct.pack("<HH", 7, 32) + b"Setup\0")
         + op(0x01, struct.pack("<HH", 1, 1), scope=True)
@@ -59,13 +67,15 @@ def test_forms_read_varstore_questions_and_defaults():
     one_of, checkbox, numeric = parse_forms(form_pkg(ops), strings)
 
     assert (one_of.form, one_of.prompt, one_of.offset, one_of.width) == ("Main", "CSM", 0x10, 1)
-    assert one_of.varstore is not None and (one_of.varstore.name, one_of.varstore.size) == ("Setup", 32)
-    assert one_of.options == {0: "Disabled", 1: "Enabled"} and one_of.default == 1
+    assert one_of.varstore is not None
+    assert (one_of.varstore.name, one_of.varstore.size) == ("Setup", 32)
+    assert one_of.options == {0: "Disabled", 1: "Enabled"}
+    assert one_of.default == 1
     assert (checkbox.kind, checkbox.default) == ("checkbox", 1)
     assert (numeric.width, numeric.minimum, numeric.maximum, numeric.default) == (2, 900, 1500, 1200)
 
 
-def test_find_packages_locates_both_kinds_inside_noise():
+def test_find_packages_locates_both_kinds_inside_noise() -> None:
     strings = string_pkg(b"\x14" + ucs2("A") + b"\x00")
     forms = form_pkg(op(0x24, bytes(16) + struct.pack("<HH", 7, 32) + b"Setup\0"))
     forms_found, strings_found = find_packages(b"\xff" * 9 + strings + b"\x00" * 5 + forms + b"\xff" * 9)
