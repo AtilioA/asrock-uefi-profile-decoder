@@ -21,4 +21,31 @@ build-backend = "hatchling.build"
 packages = ["src/asrock_profile"]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "basedpyright>=1.40.2",
+    "pytest>=8",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",  # conflicts with the formatter
+    "CPY001",  # LICENSE covers the whole project
+    "D203",  # conflicts with D211
+    "D213",  # conflicts with D212
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "PLR2004", "INP001"]
+"src/asrock_profile/cli.py" = ["T201"]  # a CLI prints
+
+[tool.basedpyright]
+pythonVersion = "3.12"
+typeCheckingMode = "all"
+include = ["src", "tests", "typings"]
+reportUnusedCallResult = false  # flags every argparse add_argument call

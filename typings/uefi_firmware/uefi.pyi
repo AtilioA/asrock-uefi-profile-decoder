@@ -1,0 +1,13 @@
+# Partial stubs for the uefi-firmware members this project uses.
+from uefi_firmware.base import FirmwareObject
+
+class FirmwareVolume(FirmwareObject):
+    def __init__(self, data: bytes, name: str = "0") -> None: ...
+    def process(self) -> bool: ...
+
+class FirmwareFile(FirmwareObject): ...
+
+class EfiSection(FirmwareObject):
+    type: int
+
+class FirmwareFileSystemSection(EfiSection): ...
